@@ -1,0 +1,101 @@
+import {type} from "arktype";
+export const schema = type({
+	data: type([
+		type({
+			buyer: type({
+				address: type({
+					city: type(`string`).or(`null`),
+					countryCode: type(`string`).or(`null`),
+					postalCode: type(`string`).or(`null`),
+					street: type(`string`).or(`null`),
+				}).onUndeclaredKey(`reject`),
+				bankInfo: type([
+					type({
+						bankName: type(`string`).or(`null`),
+						currency: type(`string`).or(`null`),
+						iban: type(`string`).or(`null`),
+						swiftCode: type(`string`).or(`null`),
+					}).onUndeclaredKey(`reject`),
+					`[]`,
+				]).or(`null`),
+				clientId: type(`string`).or(`null`),
+				companyCode: type(`string`).or(`null`),
+				name: type(`string`).or(`null`),
+				vatCode: type(`string`).or(`null`),
+			}).onUndeclaredKey(`reject`),
+			date: type(`string`).or(`null`),
+			exchangeRates: type([
+				type({
+					currencyFrom: type(`string`).or(`null`),
+					currencyTo: type(`string`).or(`null`),
+					date: type(`string`).or(`null`),
+					rate: type(`number`).or(`null`),
+				}).onUndeclaredKey(`reject`),
+				`[]`,
+			]).or(`null`),
+			lines: type([
+				type({
+					cmrNumber: type(`string`).or(`null`),
+					discount: type(`number`).or(`null`),
+					lineCode: type(`string`).or(`null`),
+					lineType: type(`'Service'|'Product'`),
+					loadingDate: type(`string`).or(`null`),
+					name: type(`string`).or(`null`),
+					netPrice: type(`number`).or(`null`),
+					orderProductId: type(`string`).or(`null`),
+					quantity: type(`number`).or(`null`),
+					referenceNumbers: type([type(`string`), `[]`]).or(`null`),
+					route: type(`string`).or(`null`),
+					sequenceId: type(`number.integer`),
+					totalPrice: type(`number`).or(`null`),
+					unit: type(`string`).or(`null`),
+					unitPrice: type(`number`).or(`null`),
+					unloadingDate: type(`string`).or(`null`),
+					vatAmount: type(`number`).or(`null`),
+					vatRate: type(`number`).or(`null`),
+					vehiclePlates: type([type(`string`), `[]`]).or(`null`),
+				}).onUndeclaredKey(`reject`),
+				`[]`,
+			]).or(`null`),
+			number: type(`string`).or(`null`),
+			referenceNumbers: type([type(`string`), `[]`]).or(`null`),
+			seller: type({
+				address: type({
+					city: type(`string`).or(`null`),
+					countryCode: type(`string`).or(`null`),
+					postalCode: type(`string`).or(`null`),
+					street: type(`string`).or(`null`),
+				}).onUndeclaredKey(`reject`),
+				bankInfo: type([
+					type({
+						bankName: type(`string`).or(`null`),
+						currency: type(`string`).or(`null`),
+						iban: type(`string`).or(`null`),
+						swiftCode: type(`string`).or(`null`),
+					}).onUndeclaredKey(`reject`),
+					`[]`,
+				]).or(`null`),
+				clientId: type(`string`).or(`null`),
+				companyCode: type(`string`).or(`null`),
+				name: type(`string`).or(`null`),
+				vatCode: type(`string`).or(`null`),
+			}).onUndeclaredKey(`reject`),
+			total: type([
+				type({
+					currency: type(`string`).or(`null`),
+					gross: type(`number`).or(`null`),
+					net: type(`number`).or(`null`),
+					paymentDaysTerm: type(`number.integer`).or(`null`),
+					paymentDueDate: type(`string`).or(`null`),
+					vat: type(`number`).or(`null`),
+				}).onUndeclaredKey(`reject`),
+				`[]`,
+			]).or(`null`),
+			vehicleLicensePlates: type([type(`string`), `[]`]).or(`null`),
+		}).onUndeclaredKey(`reject`),
+		`[]`,
+	]).or(`null`),
+	errorCode: type(`string`).or(`null`),
+	message: type(`string`).or(`null`),
+	status: type(`'Succeeded'|'Failed'`),
+}).onUndeclaredKey(`reject`);

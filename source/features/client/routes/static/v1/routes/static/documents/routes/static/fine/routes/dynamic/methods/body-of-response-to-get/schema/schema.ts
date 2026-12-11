@@ -1,0 +1,32 @@
+import {type} from "arktype";
+export const schema = type({
+	data: type([
+		type({
+			brandModel: type(`string`).or(`null`),
+			canBeProcessedOnline: type(`boolean`),
+			comments: type([type(`string`), `[]`]).or(`null`),
+			companyName: type(`string`).or(`null`),
+			countryOfOrigin: type(`string`).or(`null`),
+			dateOfInspection: type(`string`).or(`null`),
+			documentDate: type(`string`).or(`null`),
+			documentNumber: type(`string`).or(`null`),
+			documentReceivedDate: type(`string`).or(`null`),
+			driverName: type(`string`).or(`null`),
+			fineCurrency: type(`string`).or(`null`),
+			fineReference: type(`string`).or(`null`),
+			issuingAuthorityName: type(`string`).or(`null`),
+			loweredFineAmount: type(`number`),
+			loweredFineDueDate: type(`string`).or(`null`),
+			password: type(`string`).or(`null`),
+			recipientAccountNumber: type(`string`).or(`null`),
+			trailerLicensePlates: type([type(`string`), `[]`]).or(`null`),
+			url: type(`string`).or(`null`),
+			username: type(`string`).or(`null`),
+			vehicleLicensePlates: type([type(`string`), `[]`]).or(`null`),
+		}).onUndeclaredKey(`reject`),
+		`[]`,
+	]).or(`null`),
+	errorCode: type(`string`).or(`null`),
+	message: type(`string`).or(`null`),
+	status: type(`'Succeeded'|'Failed'`),
+}).onUndeclaredKey(`reject`);
