@@ -1,1 +1,1 @@
-export type * as apiOfSpotgo_ from "./index.ts";
+export * as apiOfSpotgo_ from "./index.ts";
