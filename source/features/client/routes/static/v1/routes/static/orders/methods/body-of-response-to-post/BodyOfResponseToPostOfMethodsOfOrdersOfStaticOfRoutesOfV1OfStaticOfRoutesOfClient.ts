@@ -1,0 +1,3 @@
+import type {schemaOfBodyOfResponseToPostOfMethodsOfOrdersOfStaticOfRoutesOfV1OfStaticOfRoutesOfClient} from "./schema/index.ts";
+export type BodyOfResponseToPostOfMethodsOfOrdersOfStaticOfRoutesOfV1OfStaticOfRoutesOfClient =
+	typeof schemaOfBodyOfResponseToPostOfMethodsOfOrdersOfStaticOfRoutesOfV1OfStaticOfRoutesOfClient.infer;
