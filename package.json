@@ -8,7 +8,7 @@
 		"url": "https://github.com/native-typescript/api-of-spotgo/issues"
 	},
 	"dependencies": {
-		"arktype": "3.0.10"
+		"arktype": "3.0.11"
 	},
 	"description": "An implementation of a client of the API of SpotGo.",
 	"devDependencies": {
